@@ -1,5 +1,8 @@
 {
-  "header": "Header",
-  "home": "Home",
-  "about_us": "About Us"
+    "header": "Header",
+    "home": "Home",
+    "about_us": "About Us",
+
+    "title_default": "My first blog",
+    "title_about_us": "About Us"
 }

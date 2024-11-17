@@ -4,12 +4,15 @@ import { router } from "./util/routing";
 import * as messages from "./lang/en.json";
 import { ThemeProvider } from "@mui/material";
 import { defaultTheme } from "./theme/default";
+import { HelmetProvider } from "react-helmet-async";
 
 function App() {
     return (
         <IntlProvider messages={messages} locale="en" defaultLocale="en">
             <ThemeProvider theme={defaultTheme}>
-                <RouterProvider router={router} />
+                <HelmetProvider>
+                    <RouterProvider router={router} />
+                </HelmetProvider>
             </ThemeProvider>
         </IntlProvider>
     );

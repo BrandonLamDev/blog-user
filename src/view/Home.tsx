@@ -1,14 +1,13 @@
 import { useIntl } from "react-intl";
-import { Header } from "../components";
+import PageContainer from "../container/PageContainer";
 
 const Home = () => {
-  const intl = useIntl();
-  return (
-    <>
-      <Header />
-      {intl.formatMessage({ id: "home" })}
-    </>
-  );
+	const intl = useIntl();
+	return (
+		<PageContainer>
+			<>{intl.formatMessage({ id: "home" })}</>
+		</PageContainer>
+	);
 };
 
 export default Home;
