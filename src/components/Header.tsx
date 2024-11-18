@@ -13,6 +13,7 @@ import {
 } from "@mui/material";
 import { Helmet } from "react-helmet-async";
 import { useIntl } from "react-intl";
+import { theme } from "../theme/util";
 
 type HeaderType = {
     pageName?: string;
@@ -54,7 +55,7 @@ const Header = ({ pageName }: HeaderType) => {
                 <title>{pageTitle}</title>
             </Helmet>
 
-            <AppBar position="static" sx={{ marginBottom: "8px" }}>
+            <AppBar position="static" sx={{ marginBottom: theme.marginMd }}>
                 <Container maxWidth="xl">
                     <Toolbar disableGutters>
                         <Typography
