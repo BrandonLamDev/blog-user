@@ -8,10 +8,9 @@ const Footer = () => {
         container: {
             marginTop: theme.marginMd,
             borderTop: "#000 solid 1px",
-            borderBottom: "#000 solid 1px",
             padding: `${theme.paddingMd} ${theme.paddingXl}`,
             textAlign: "center",
-            backgroundColor: "#F6F4D2",
+            backgroundColor: "#CBDFBD",
         },
         logoImg: {
             height: "20vh",

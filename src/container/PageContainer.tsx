@@ -1,3 +1,4 @@
+import { Box, Grid2 as Grid } from "@mui/material";
 import { Footer, Header } from "../components";
 
 type PageContainerType = {
@@ -6,12 +7,21 @@ type PageContainerType = {
 };
 
 const PageContainer = ({ pageName, children }: PageContainerType) => {
+    const stylingClass = {
+        pageContainer: {
+            backgroundColor: "#F6F4D2",
+        },
+    };
     return (
-        <>
+        <Box sx={stylingClass.pageContainer}>
             <Header pageName={pageName} />
-            {children}
+            <Grid container>
+                <Grid size={{ md: 2 }} />
+                <Grid size={{ md: 8 }}>{children}</Grid>
+                <Grid size={{ md: 2 }} />
+            </Grid>
             <Footer />
-        </>
+        </Box>
     );
 };
 
