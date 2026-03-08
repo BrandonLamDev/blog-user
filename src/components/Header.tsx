@@ -19,7 +19,7 @@ type HeaderType = {
     pageName?: string;
 };
 
-const Header = ({ pageName }: HeaderType) => {
+export const Header = ({ pageName }: HeaderType) => {
     const intl = useIntl();
     const pageTitle = pageName
         ? intl.formatMessage({
@@ -30,10 +30,10 @@ const Header = ({ pageName }: HeaderType) => {
     const pages = ["Products", "Pricing", "Blog"];
     const settings = ["Profile", "Account", "Dashboard", "Logout"];
     const [anchorElNav, setAnchorElNav] = React.useState<null | HTMLElement>(
-        null
+        null,
     );
     const [anchorElUser, setAnchorElUser] = React.useState<null | HTMLElement>(
-        null
+        null,
     );
     const handleOpenNavMenu = (event: React.MouseEvent<HTMLElement>) => {
         setAnchorElNav(event.currentTarget);
@@ -205,5 +205,3 @@ const Header = ({ pageName }: HeaderType) => {
         </>
     );
 };
-
-export default Header;

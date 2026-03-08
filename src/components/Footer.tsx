@@ -1,9 +1,9 @@
-import { Box, Grid, Link } from "@mui/material";
+import { Box, Grid } from "@mui/material";
 import { theme } from "../theme/util";
 import { useIntl } from "react-intl";
-import { Link as RouterLink } from "react-router-dom";
+import { Link } from "react-router-dom";
 
-const Footer = () => {
+export const Footer = () => {
     const stylingClass = {
         container: {
             marginTop: theme.marginMd,
@@ -39,11 +39,9 @@ const Footer = () => {
                 </Grid>
                 <Grid size={{ xs: 12, md: 4 }}>{dummyText}</Grid>
                 <Grid size={{ xs: 12, md: 2 }}>
-                    <Link component={RouterLink} to="/">
-                        {intl.formatMessage({ id: "home" })}
-                    </Link>
+                    <Link to="/">{intl.formatMessage({ id: "home" })}</Link>
                     <br />
-                    <Link component={RouterLink} to="/AboutUs">
+                    <Link to={"/about-us"}>
                         {intl.formatMessage({ id: "about_us" })}
                     </Link>
                 </Grid>
@@ -55,5 +53,3 @@ const Footer = () => {
         </Box>
     );
 };
-
-export default Footer;

@@ -7,7 +7,7 @@ type PageContainerType = {
     children: JSX.Element;
 };
 
-const PageContainer = ({ pageName, children }: PageContainerType) => {
+export const PageContainer = ({ pageName, children }: PageContainerType) => {
     const stylingClass = {
         pageContainer: {
             backgroundColor: "#F6F4D2",
@@ -25,5 +25,3 @@ const PageContainer = ({ pageName, children }: PageContainerType) => {
         </Box>
     );
 };
-
-export default PageContainer;
