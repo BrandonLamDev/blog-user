@@ -14,6 +14,7 @@ import {
 import { Helmet } from "react-helmet-async";
 import { useIntl } from "react-intl";
 import { theme } from "../theme/util";
+import { Link } from "./Link";
 
 type HeaderType = {
     pageName?: string;
@@ -27,7 +28,10 @@ export const Header = ({ pageName }: HeaderType) => {
           })
         : intl.formatMessage({ id: "title_default" });
 
-    const pages = ["Products", "Pricing", "Blog"];
+    const pages = [
+        { label: "about_us", path: "/about-us" },
+        { label: "contact_us", path: "/contact-us" },
+    ];
     const settings = ["Profile", "Account", "Dashboard", "Logout"];
     const [anchorElNav, setAnchorElNav] = React.useState<null | HTMLElement>(
         null,
@@ -62,7 +66,6 @@ export const Header = ({ pageName }: HeaderType) => {
                             variant="h6"
                             noWrap
                             component="a"
-                            href="#"
                             sx={{
                                 mr: 2,
                                 display: { xs: "none", md: "flex" },
@@ -73,7 +76,7 @@ export const Header = ({ pageName }: HeaderType) => {
                                 textDecoration: "none",
                             }}
                         >
-                            LOGO
+                            <Link to="/">LOGO</Link>
                         </Typography>
 
                         <Box
@@ -110,13 +113,17 @@ export const Header = ({ pageName }: HeaderType) => {
                             >
                                 {pages.map((page) => (
                                     <MenuItem
-                                        key={page}
+                                        key={page.label}
                                         onClick={handleCloseNavMenu}
                                     >
                                         <Typography
                                             sx={{ textAlign: "center" }}
                                         >
-                                            {page}
+                                            <Link to={page.path}>
+                                                {intl.formatMessage({
+                                                    id: page.label,
+                                                })}
+                                            </Link>
                                         </Typography>
                                     </MenuItem>
                                 ))}
@@ -126,7 +133,6 @@ export const Header = ({ pageName }: HeaderType) => {
                             variant="h5"
                             noWrap
                             component="a"
-                            href="#app-bar-with-responsive-menu"
                             sx={{
                                 mr: 2,
                                 display: { xs: "flex", md: "none" },
@@ -138,7 +144,7 @@ export const Header = ({ pageName }: HeaderType) => {
                                 textDecoration: "none",
                             }}
                         >
-                            LOGO
+                            <Link to="/">LOGO</Link>
                         </Typography>
                         <Box
                             sx={{
@@ -148,7 +154,7 @@ export const Header = ({ pageName }: HeaderType) => {
                         >
                             {pages.map((page) => (
                                 <Button
-                                    key={page}
+                                    key={page.label}
                                     onClick={handleCloseNavMenu}
                                     sx={{
                                         my: 2,
@@ -156,7 +162,9 @@ export const Header = ({ pageName }: HeaderType) => {
                                         display: "block",
                                     }}
                                 >
-                                    {page}
+                                    <Link to={page.path}>
+                                        {intl.formatMessage({ id: page.label })}
+                                    </Link>
                                 </Button>
                             ))}
                         </Box>

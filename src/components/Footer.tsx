@@ -1,7 +1,7 @@
 import { Box, Grid } from "@mui/material";
 import { theme } from "../theme/util";
 import { useIntl } from "react-intl";
-import { Link } from "react-router-dom";
+import { Link } from "./Link";
 
 export const Footer = () => {
     const stylingClass = {
