@@ -19,9 +19,7 @@ export const Footer = () => {
     };
 
     const intl = useIntl();
-    const dummyText = intl.formatMessage({
-        id: "dummy_text",
-    });
+    const siteName = intl.formatMessage({ id: "site_name" });
 
     return (
         <Box>
@@ -32,12 +30,12 @@ export const Footer = () => {
                         <Box
                             component="img"
                             sx={stylingClass.logoImg}
-                            alt="Logo"
+                            alt={siteName}
                             src="/img/logo.png"
                         />
                     </Grid>
                 </Grid>
-                <Grid size={{ xs: 12, md: 4 }}>{dummyText}</Grid>
+                <Grid size={{ xs: 12, md: 4 }}>{intl.formatMessage({ id: "site_tagline" })}</Grid>
                 <Grid size={{ xs: 12, md: 2 }}>
                     <Link to="/">{intl.formatMessage({ id: "home" })}</Link>
                     <br />
@@ -47,7 +45,10 @@ export const Footer = () => {
                 </Grid>
                 <Grid size={{ md: 2 }} />
                 <Grid size={12}>
-                    {intl.formatMessage({ id: "copyright_text" })}
+                    {intl.formatMessage(
+                        { id: "copyright_text" },
+                        { year: new Date().getFullYear(), siteName },
+                    )}
                 </Grid>
             </Grid>
         </Box>

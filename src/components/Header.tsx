@@ -1,4 +1,4 @@
-import React from "react";
+import { useState, type MouseEvent } from "react";
 import {
     AppBar,
     Box,
@@ -8,205 +8,153 @@ import {
     Menu,
     MenuItem,
     Toolbar,
-    Tooltip,
     Typography,
 } from "@mui/material";
+import { MenuOutlined } from "@mui/icons-material";
 import { Helmet } from "react-helmet-async";
 import { useIntl } from "react-intl";
+import { Link as RouterLink } from "react-router-dom";
 import { theme } from "../theme/util";
 import { Link } from "./Link";
+import { UserMenu } from "./UserMenu";
 
-type HeaderType = {
-    pageName?: string;
+const stylingClass = {
+    appBar: {
+        marginBottom: theme.marginMd,
+    },
+    brand: {
+        display: "flex",
+        alignItems: "center",
+        gap: theme.marginSm,
+    },
+    brandLogo: {
+        height: 40,
+        width: 40,
+        objectFit: "contain",
+    },
+    brandName: {
+        fontWeight: 700,
+        letterSpacing: ".1rem",
+        color: "text.primary",
+    },
+    brandDesktop: {
+        marginRight: theme.marginMd,
+        display: { xs: "none", md: "flex" },
+    },
+    brandMobile: {
+        flexGrow: 1,
+        display: { xs: "flex", md: "none" },
+    },
+    navMobile: {
+        display: { xs: "flex", md: "none" },
+    },
+    navMobileMenu: {
+        display: { xs: "block", md: "none" },
+    },
+    navDesktop: {
+        flexGrow: 1,
+        display: { xs: "none", md: "flex" },
+    },
+    navButton: {
+        marginTop: theme.marginMd,
+        marginBottom: theme.marginMd,
+        color: "inherit",
+    },
 };
 
-export const Header = ({ pageName }: HeaderType) => {
+const pages = [
+    { label: "about_us", path: "/about-us" },
+    { label: "contact_us", path: "/contact-us" },
+];
+
+// The site logo and name, linking home. The logo image already contains the name, but it's
+// unreadable at this size, so the name is also shown as text.
+const Brand = ({ siteName }: { siteName: string }) => (
+    <Link to="/">
+        <Box sx={stylingClass.brand}>
+            <Box component="img" src="/img/logo.png" alt="" sx={stylingClass.brandLogo} />
+            <Typography component="span" variant="h6" noWrap sx={stylingClass.brandName}>
+                {siteName}
+            </Typography>
+        </Box>
+    </Link>
+);
+
+export const Header = () => {
     const intl = useIntl();
-    const pageTitle = pageName
-        ? intl.formatMessage({
-              id: `title_${pageName}`,
-          })
-        : intl.formatMessage({ id: "title_default" });
+    const siteName = intl.formatMessage({ id: "site_name" });
+    const [anchorElNav, setAnchorElNav] = useState<HTMLElement | null>(null);
 
-    const pages = [
-        { label: "about_us", path: "/about-us" },
-        { label: "contact_us", path: "/contact-us" },
-    ];
-    const settings = ["Profile", "Account", "Dashboard", "Logout"];
-    const [anchorElNav, setAnchorElNav] = React.useState<null | HTMLElement>(
-        null,
-    );
-    const [anchorElUser, setAnchorElUser] = React.useState<null | HTMLElement>(
-        null,
-    );
-    const handleOpenNavMenu = (event: React.MouseEvent<HTMLElement>) => {
-        setAnchorElNav(event.currentTarget);
-    };
-    const handleOpenUserMenu = (event: React.MouseEvent<HTMLElement>) => {
-        setAnchorElUser(event.currentTarget);
-    };
+    const handleCloseNavMenu = () => setAnchorElNav(null);
 
-    const handleCloseNavMenu = () => {
-        setAnchorElNav(null);
-    };
-
-    const handleCloseUserMenu = () => {
-        setAnchorElUser(null);
-    };
     return (
         <>
-            <Helmet>
-                <title>{pageTitle}</title>
+            {/* Pages set their own title with PageTitle; this adds the site name to it. */}
+            <Helmet titleTemplate={`%s · ${siteName}`} defaultTitle={siteName}>
+                <meta name="description" content={intl.formatMessage({ id: "site_tagline" })} />
             </Helmet>
 
-            <AppBar position="static" sx={{ marginBottom: theme.marginMd }}>
+            <AppBar position="static" sx={stylingClass.appBar}>
                 <Container maxWidth="xl">
                     <Toolbar disableGutters>
-                        <Typography
-                            variant="h6"
-                            noWrap
-                            component="a"
-                            sx={{
-                                mr: 2,
-                                display: { xs: "none", md: "flex" },
-                                fontFamily: "monospace",
-                                fontWeight: 700,
-                                letterSpacing: ".3rem",
-                                color: "inherit",
-                                textDecoration: "none",
-                            }}
-                        >
-                            <Link to="/">LOGO</Link>
-                        </Typography>
+                        <Box sx={stylingClass.brandDesktop}>
+                            <Brand siteName={siteName} />
+                        </Box>
 
-                        <Box
-                            sx={{
-                                flexGrow: 1,
-                                display: { xs: "flex", md: "none" },
-                            }}
-                        >
+                        {/* Small screens: the pages go in a menu. */}
+                        <Box sx={stylingClass.navMobile}>
                             <IconButton
                                 size="large"
-                                aria-label="account of current user"
-                                aria-controls="menu-appbar"
+                                aria-label={intl.formatMessage({ id: "nav_menu_open" })}
+                                aria-controls="nav-menu"
                                 aria-haspopup="true"
-                                onClick={handleOpenNavMenu}
+                                onClick={(event: MouseEvent<HTMLElement>) =>
+                                    setAnchorElNav(event.currentTarget)
+                                }
                                 color="inherit"
                             >
-                                Something
+                                <MenuOutlined />
                             </IconButton>
                             <Menu
-                                id="menu-appbar"
+                                id="nav-menu"
                                 anchorEl={anchorElNav}
-                                anchorOrigin={{
-                                    vertical: "bottom",
-                                    horizontal: "left",
-                                }}
+                                anchorOrigin={{ vertical: "bottom", horizontal: "left" }}
                                 keepMounted
-                                transformOrigin={{
-                                    vertical: "top",
-                                    horizontal: "left",
-                                }}
+                                transformOrigin={{ vertical: "top", horizontal: "left" }}
                                 open={Boolean(anchorElNav)}
                                 onClose={handleCloseNavMenu}
-                                sx={{ display: { xs: "block", md: "none" } }}
+                                sx={stylingClass.navMobileMenu}
                             >
                                 {pages.map((page) => (
                                     <MenuItem
                                         key={page.label}
+                                        component={RouterLink}
+                                        to={page.path}
                                         onClick={handleCloseNavMenu}
                                     >
-                                        <Typography
-                                            sx={{ textAlign: "center" }}
-                                        >
-                                            <Link to={page.path}>
-                                                {intl.formatMessage({
-                                                    id: page.label,
-                                                })}
-                                            </Link>
-                                        </Typography>
+                                        {intl.formatMessage({ id: page.label })}
                                     </MenuItem>
                                 ))}
                             </Menu>
                         </Box>
-                        <Typography
-                            variant="h5"
-                            noWrap
-                            component="a"
-                            sx={{
-                                mr: 2,
-                                display: { xs: "flex", md: "none" },
-                                flexGrow: 1,
-                                fontFamily: "monospace",
-                                fontWeight: 700,
-                                letterSpacing: ".3rem",
-                                color: "inherit",
-                                textDecoration: "none",
-                            }}
-                        >
-                            <Link to="/">LOGO</Link>
-                        </Typography>
-                        <Box
-                            sx={{
-                                flexGrow: 1,
-                                display: { xs: "none", md: "flex" },
-                            }}
-                        >
+                        <Box sx={stylingClass.brandMobile}>
+                            <Brand siteName={siteName} />
+                        </Box>
+
+                        <Box sx={stylingClass.navDesktop}>
                             {pages.map((page) => (
                                 <Button
                                     key={page.label}
-                                    onClick={handleCloseNavMenu}
-                                    sx={{
-                                        my: 2,
-                                        color: "white",
-                                        display: "block",
-                                    }}
+                                    component={RouterLink}
+                                    to={page.path}
+                                    sx={stylingClass.navButton}
                                 >
-                                    <Link to={page.path}>
-                                        {intl.formatMessage({ id: page.label })}
-                                    </Link>
+                                    {intl.formatMessage({ id: page.label })}
                                 </Button>
                             ))}
                         </Box>
-                        <Box sx={{ flexGrow: 0 }}>
-                            <Tooltip title="Open settings">
-                                <IconButton
-                                    onClick={handleOpenUserMenu}
-                                    sx={{ p: 0 }}
-                                >
-                                    Picture
-                                </IconButton>
-                            </Tooltip>
-                            <Menu
-                                sx={{ mt: "45px" }}
-                                id="menu-appbar"
-                                anchorEl={anchorElUser}
-                                anchorOrigin={{
-                                    vertical: "top",
-                                    horizontal: "right",
-                                }}
-                                keepMounted
-                                transformOrigin={{
-                                    vertical: "top",
-                                    horizontal: "right",
-                                }}
-                                open={Boolean(anchorElUser)}
-                                onClose={handleCloseUserMenu}
-                            >
-                                {settings.map((setting) => (
-                                    <MenuItem
-                                        key={setting}
-                                        onClick={handleCloseUserMenu}
-                                    >
-                                        <Typography
-                                            sx={{ textAlign: "center" }}
-                                        >
-                                            {setting}
-                                        </Typography>
-                                    </MenuItem>
-                                ))}
-                            </Menu>
-                        </Box>
+
+                        <UserMenu />
                     </Toolbar>
                 </Container>
             </AppBar>

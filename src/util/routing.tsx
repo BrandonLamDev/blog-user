@@ -1,5 +1,7 @@
 import { createBrowserRouter } from "react-router-dom";
 import { ContainerWrapper } from "../container/ContainerWrapper";
+import { RequireAuth } from "../container/RequireAuth";
+import { RequireGuest } from "../container/RequireGuest";
 import { ErrorPage } from "../view/ErrorPage";
 
 // Pages are lazy-loaded so each one is split into its own chunk and only
@@ -15,8 +17,12 @@ export const router = createBrowserRouter([
                 lazy: async () => ({ Component: (await import("../view/Home")).Home }),
             },
             {
-                path: "post/:blogId",
+                path: "post/:slug",
                 lazy: async () => ({ Component: (await import("../view/Post")).Post }),
+            },
+            {
+                path: "author/:id",
+                lazy: async () => ({ Component: (await import("../view/Author")).Author }),
             },
             {
                 path: "about-us",
@@ -25,6 +31,34 @@ export const router = createBrowserRouter([
             {
                 path: "contact-us",
                 lazy: async () => ({ Component: (await import("../view/ContactUs")).ContactUs }),
+            },
+            {
+                // Sign-in and sign-up: signed-out only. Once signed in, go to ?next= or home.
+                element: <RequireGuest />,
+                children: [
+                    {
+                        path: "login",
+                        lazy: async () => ({ Component: (await import("../view/Login")).Login }),
+                    },
+                    {
+                        path: "register",
+                        lazy: async () => ({ Component: (await import("../view/Register")).Register }),
+                    },
+                ],
+            },
+            {
+                // Signed-in only. Signed out, go to /login?next=<this page>.
+                element: <RequireAuth />,
+                children: [
+                    {
+                        path: "account",
+                        lazy: async () => ({ Component: (await import("../view/Account")).Account }),
+                    },
+                ],
+            },
+            {
+                path: "*",
+                lazy: async () => ({ Component: (await import("../view/NotFound")).NotFound }),
             },
         ],
     },

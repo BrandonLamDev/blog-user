@@ -1,91 +1,37 @@
+import { Typography } from "@mui/material";
 import { useIntl } from "react-intl";
-import { Card } from "../components/Card";
-import { Grid, Typography } from "@mui/material";
+import { useSearchParams } from "react-router-dom";
+import { PageTitle, PostGrid, TagFilter } from "../components";
+import { theme } from "../theme/util";
+
+const stylingClass = {
+    heading: {
+        textAlign: "center",
+        marginBottom: theme.marginMd,
+    },
+};
 
 export const Home = () => {
     const intl = useIntl();
-    const dummyData = [
-        {
-            imgUrl: "/img/logo.png",
-            date: "February 27, 2024",
-            title: "Card title yo",
-            blogId: "1",
-            description:
-                "Lorem ipsum baby yeah! ashdi ausdiuga isudgiua sddasd",
-            likes: 251,
-            comments: 5,
-        },
-        {
-            imgUrl: "/img/logo.png",
-            date: "February 27, 2024",
-            title: "Card title yo",
-            blogId: "2",
-            description:
-                "Lorem ipsum baby yeah! ashdi ausdiuga isudgiua sddasd",
-            likes: 251,
-            comments: 5,
-        },
-        {
-            imgUrl: "/img/logo.png",
-            date: "February 27, 2024",
-            title: "Card title yo",
-            blogId: "3",
-            description:
-                "Lorem ipsum baby yeah! ashdi ausdiuga isudgiua sddasd",
-            likes: 251,
-            comments: 5,
-        },
-        {
-            imgUrl: "/img/logo.png",
-            date: "February 27, 2024",
-            title: "Card title yo",
-            blogId: "4",
-            description:
-                "Lorem ipsum baby yeah! ashdi ausdiuga isudgiua sddasd",
-            likes: 251,
-            comments: 5,
-        },
-        {
-            imgUrl: "/img/logo.png",
-            date: "February 27, 2024",
-            title: "Card title yo",
-            blogId: "5",
-            description:
-                "Lorem ipsum baby yeah! ashdi ausdiuga isudgiua sddasd",
-            likes: 251,
-            comments: 5,
-        },
-        {
-            imgUrl: "/img/logo.png",
-            date: "February 27, 2024",
-            title: "Card title yo",
-            blogId: "6",
-            description:
-                "Lorem ipsum baby yeah! ashdi ausdiuga isudgiua sddasd",
-            likes: 251,
-            comments: 5,
-        },
-    ];
+    const [searchParams, setSearchParams] = useSearchParams();
+    // The tag lives in the URL (/?tag=dotnet) so filtered views can be linked and shared.
+    const tag = searchParams.get("tag") ?? undefined;
+
+    const handleTagChange = (slug: string | undefined) => {
+        setSearchParams(slug ? { tag: slug } : {});
+    };
+
     return (
         <>
-            <Typography variant="h5" sx={{ textAlign: "center" }}>
-                {intl.formatMessage({ id: "home" })}
+            <PageTitle title={intl.formatMessage({ id: "home" })} />
+            <Typography variant="h5" component="h1" sx={stylingClass.heading}>
+                {intl.formatMessage({ id: "home_heading" })}
             </Typography>
-            <Grid container spacing={4}>
-                {dummyData.map((item) => (
-                    <Grid size={{ md: 3, xs: 12 }} key={item.blogId}>
-                        <Card
-                            blogId={item.blogId}
-                            imgUrl={item.imgUrl}
-                            date={item.date}
-                            title={item.title}
-                            description={item.description}
-                            likes={item.likes}
-                            comments={item.comments}
-                        />
-                    </Grid>
-                ))}
-            </Grid>
+            <TagFilter selected={tag} onChange={handleTagChange} />
+            <PostGrid
+                tag={tag}
+                emptyMessageId={tag ? "posts_empty_tag" : "posts_empty"}
+            />
         </>
     );
 };

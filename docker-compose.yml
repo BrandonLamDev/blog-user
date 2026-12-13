@@ -1,8 +1,18 @@
+# All the blog repos use the Compose project name "blog", so their containers show up as one
+# stack (in Docker Desktop and `docker compose ls`) even though each repo has its own file.
+# Don't run `docker compose down --remove-orphans` here: the other repos' containers count as
+# orphans of this file and would be removed too.
+#
+# Run: docker compose up --build   then open http://localhost:3000
+# blog-api must be running too (its own repo's compose file) and allow this origin in CORS.
+name: blog
+
 services:
-  app:
+  blog-user:
     build:
       context: .
-      dockerfile: Dockerfile
+      args:
+        # The API URL as the *browser* sees it, baked in at build time.
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:5000}
     ports:
-      - "3000:80" # Map port 3000 on the host to port 80 in the container
-    container_name: blog-user
+      - "3000:80"

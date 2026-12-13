@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: blog-user
-          image: blog-user:latest
+          image: blog-user-image:latest
           imagePullPolicy: Never
           ports:
             - containerPort: 80

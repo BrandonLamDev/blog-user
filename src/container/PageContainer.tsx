@@ -3,11 +3,10 @@ import { Footer, Header } from "../components";
 import { JSX } from "react";
 
 type PageContainerType = {
-    pageName?: string;
     children: JSX.Element;
 };
 
-export const PageContainer = ({ pageName, children }: PageContainerType) => {
+export const PageContainer = ({ children }: PageContainerType) => {
     const stylingClass = {
         pageContainer: {
             backgroundColor: "#F6F4D2",
@@ -15,7 +14,7 @@ export const PageContainer = ({ pageName, children }: PageContainerType) => {
     };
     return (
         <Box sx={stylingClass.pageContainer}>
-            <Header pageName={pageName} />
+            <Header />
             <Grid container>
                 <Grid size={{ md: 2 }} />
                 <Grid size={{ md: 8 }}>{children}</Grid>
