@@ -15,3 +15,4 @@ export { UserMenu } from "./UserMenu";
 export { LikeButton } from "./LikeButton";
 export { ConfirmDialog } from "./ConfirmDialog";
 export { CommentSection } from "./CommentSection";
+export { InfoCard } from "./InfoCard";

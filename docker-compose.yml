@@ -3,7 +3,7 @@
 # Don't run `docker compose down --remove-orphans` here: the other repos' containers count as
 # orphans of this file and would be removed too.
 #
-# Run: docker compose up --build   then open http://localhost:3000
+# Run: ./docker-up.sh (rebuilds just this container)   then open http://localhost:3000
 # blog-api must be running too (its own repo's compose file) and allow this origin in CORS.
 name: blog
 
