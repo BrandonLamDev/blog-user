@@ -1,11 +1,9 @@
 import { createBrowserRouter } from "react-router-dom";
-import { Home } from "../view/Home";
-import { AboutUs } from "../view/AboutUs";
 import { ContainerWrapper } from "../container/ContainerWrapper";
 import { ErrorPage } from "../view/ErrorPage";
-import { Post } from "../view/Post";
-import { ContactUs } from "../view/ContactUs";
 
+// Pages are lazy-loaded so each one is split into its own chunk and only
+// downloaded when its route is visited. The layout and error page stay eager.
 export const router = createBrowserRouter([
     {
         path: "/",
@@ -14,19 +12,19 @@ export const router = createBrowserRouter([
         children: [
             {
                 index: true,
-                element: <Home />,
+                lazy: async () => ({ Component: (await import("../view/Home")).Home }),
             },
             {
                 path: "post/:blogId",
-                element: <Post />,
+                lazy: async () => ({ Component: (await import("../view/Post")).Post }),
             },
             {
                 path: "about-us",
-                element: <AboutUs />,
+                lazy: async () => ({ Component: (await import("../view/AboutUs")).AboutUs }),
             },
             {
                 path: "contact-us",
-                element: <ContactUs />,
+                lazy: async () => ({ Component: (await import("../view/ContactUs")).ContactUs }),
             },
         ],
     },
