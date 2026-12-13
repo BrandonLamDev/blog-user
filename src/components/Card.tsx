@@ -6,7 +6,7 @@ import {
     Card as MaterialCard,
     Typography,
 } from "@mui/material";
-import { ChatBubbleOutline, FavoriteOutlined } from "@mui/icons-material";
+import { ChatBubbleOutlineOutlined, FavoriteOutlined } from "@mui/icons-material";
 import { Link } from "./Link";
 
 export type CardType = {
@@ -54,7 +54,7 @@ export const Card = ({
                         </Grid>
                         <Grid size={2}>
                             <Badge badgeContent={comments} color="info">
-                                <ChatBubbleOutline />
+                                <ChatBubbleOutlineOutlined />
                             </Badge>
                         </Grid>
                     </Grid>

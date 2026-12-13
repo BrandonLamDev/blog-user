@@ -68,7 +68,7 @@ export const Home = () => {
     ];
     return (
         <>
-            <Typography variant="h5" textAlign="center">
+            <Typography variant="h5" sx={{ textAlign: "center" }}>
                 {intl.formatMessage({ id: "home" })}
             </Typography>
             <Grid container spacing={4}>
